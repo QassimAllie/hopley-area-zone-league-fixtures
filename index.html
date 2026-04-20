@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hopely Area Zone League – Fixtures 2026</title>
+
+  <!-- ===== GOOGLE FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Zimbabwe-inspired football palette
+       Primary: Deep Forest Green (#1A4A2E)
+       Accent:  Golden Yellow (#F5C518)
+       Dark:    Near-Black (#0D0D0D)
+       Light:   Off-White (#F4F1E8)
+       Red:     Warm Red (#C8102E) — for home/away badges
+    ============================================================ */
+    :root {
+      --green-dark:   #0F2D1A;
+      --green-mid:    #1A4A2E;
+      --green-bright: #2D7A46;
+      --yellow:       #F5C518;
+      --yellow-dark:  #C9A200;
+      --red:          #C8102E;
+      --dark:         #0D0D0D;
+      --dark-card:    #131E17;
+      --text-light:   #F4F1E8;
+      --text-muted:   #9FB5A5;
+      --border:       rgba(245,197,24,0.18);
+      --radius:       10px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-cond:    'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       WELCOME POPUP OVERLAY
+    ============================================================ */
+    #popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      backdrop-filter: blur(6px);
+      animation: fadeIn 0.4s ease;
+    }
+
+    #popup-box {
+      background: var(--green-dark);
+      border: 2px solid var(--yellow);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(245,197,24,0.25);
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    #popup-box .popup-badge {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    #popup-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      line-height: 1.1;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    #popup-box h2 span { color: var(--yellow); }
+
+    #popup-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+    }
+
+    #popup-close-btn {
+      background: var(--yellow);
+      color: var(--dark);
+      border: none;
+      padding: 0.75rem 2.5rem;
+      border-radius: 50px;
+      font-family: var(--font-cond);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    #popup-close-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 24px rgba(245,197,24,0.4);
+    }
+
+    /* Popup ball decoration */
+    #popup-box .popup-ball {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #0A1A0F 100%);
+      border-bottom: 3px solid var(--yellow);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-crest {
+      width: 54px;
+      height: 54px;
+      background: var(--yellow);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(245,197,24,0.4);
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 3vw, 1.55rem);
+      letter-spacing: 3px;
+      color: var(--text-light);
+      line-height: 1;
+    }
+
+    .brand-text p {
+      font-family: var(--font-cond);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Season stats pills */
+    .season-stats {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.3rem 0.75rem;
+      font-family: var(--font-cond);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .stat-pill strong {
+      color: var(--yellow);
+    }
+
+    /* ============================================================
+       SEARCH / FILTER TOOLBAR
+    ============================================================ */
+    .toolbar {
+      background: var(--green-dark);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+    }
+
+    .toolbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Search input */
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      stroke: var(--text-muted);
+      pointer-events: none;
+    }
+
+    #team-search {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.6rem;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    #team-search::placeholder { color: var(--text-muted); }
+
+    #team-search:focus {
+      border-color: var(--yellow);
+      background: rgba(245,197,24,0.05);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-cond);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.65rem 1.2rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, opacity 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--dark);
+      box-shadow: 0 3px 12px rgba(245,197,24,0.3);
+    }
+
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(245,197,24,0.45); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* Week filter dropdown */
+    #week-filter {
+      padding: 0.65rem 0.9rem;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-light);
+      font-family: var(--font-cond);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    #week-filter:focus { border-color: var(--yellow); }
+    #week-filter option { background: var(--green-dark); }
+
+    /* ============================================================
+       RESULT SUMMARY BAR
+    ============================================================ */
+    #result-bar {
+      max-width: 1200px;
+      margin: 0.8rem auto 0;
+      padding: 0 1.5rem;
+      font-family: var(--font-cond);
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      min-height: 1.4rem;
+    }
+
+    #result-bar span { color: var(--yellow); font-weight: 700; }
+
+    /* ============================================================
+       MAIN CONTENT
+    ============================================================ */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 1.5rem 2rem;
+    }
+
+    /* ============================================================
+       WEEK SECTION HEADER
+    ============================================================ */
+    .week-section { margin-bottom: 2rem; }
+
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .week-badge {
+      background: var(--yellow);
+      color: var(--dark);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      padding: 0.2rem 0.8rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .week-date {
+      font-family: var(--font-cond);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .week-hill-note {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: var(--green-bright);
+      margin-left: auto;
+      text-align: right;
+      font-style: italic;
+      max-width: 260px;
+    }
+
+    /* ============================================================
+       FIXTURE CARDS
+    ============================================================ */
+    .fixtures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .fixture-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.15s;
+      animation: slideIn 0.3s ease both;
+    }
+
+    .fixture-card:hover {
+      border-color: rgba(245,197,24,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+    }
+
+    /* Highlight matched team */
+    .fixture-card.highlight {
+      border-color: var(--yellow);
+      background: rgba(245,197,24,0.06);
+    }
+
+    .fixture-card.highlight .team-name.matched {
+      color: var(--yellow);
+    }
+
+    /* Card top row: time + venue */
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .card-time {
+      font-family: var(--font-cond);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .card-venue {
+      font-size: 0.72rem;
+      font-family: var(--font-body);
+      color: var(--green-bright);
+      background: rgba(45,122,70,0.15);
+      border: 1px solid rgba(45,122,70,0.3);
+      border-radius: 50px;
+      padding: 0.15rem 0.55rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 160px;
+    }
+
+    /* Match-up row */
+    .matchup {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .team-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .team-side.away { text-align: right; }
+
+    .team-label {
+      font-family: var(--font-cond);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .team-side.home .team-label { color: var(--red); }
+    .team-side.away .team-label { color: var(--text-muted); }
+
+    .team-name {
+      font-family: var(--font-cond);
+      font-size: clamp(0.88rem, 2vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      line-height: 1.2;
+      transition: color 0.2s;
+    }
+
+    .vs-badge {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: var(--border);
+      flex-shrink: 0;
+      width: 28px;
+      text-align: center;
+    }
+
+    /* Card date row */
+    .card-date-row {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+
+    /* ============================================================
+       EMPTY STATE
+    ============================================================ */
+    #empty-state {
+      display: none;
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+
+    #empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+    #empty-state h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    #empty-state p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* ============================================================
+       TEAMS QUICK-SELECT
+    ============================================================ */
+    .teams-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .teams-bar-label {
+      font-family: var(--font-cond);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      width: 100%;
+      margin-bottom: 0.2rem;
+    }
+
+    .team-chip {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.3rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .team-chip:hover, .team-chip.active {
+      background: rgba(245,197,24,0.12);
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--green-dark);
+      border-top: 3px solid var(--yellow);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      margin-top: 2rem;
+    }
+
+    .footer-dev {
+      font-family: var(--font-cond);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      line-height: 1.8;
+    }
+
+    .footer-dev strong { color: var(--yellow); }
+
+    .footer-dev a {
+      color: var(--green-bright);
+      text-decoration: none;
+    }
+
+    .footer-dev a:hover { color: var(--yellow); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.5;
+      margin-top: 0.4rem;
+    }
+
+    /* ============================================================
+       VENUE KEY BANNER
+    ============================================================ */
+    .venue-key {
+      background: rgba(45,122,70,0.1);
+      border: 1px solid rgba(45,122,70,0.25);
+      border-radius: var(--radius);
+      padding: 0.7rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .venue-key span { display: flex; align-items: center; gap: 0.4rem; }
+    .venue-key .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-hill { background: var(--yellow); }
+    .dot-rising { background: var(--green-bright); }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn    { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideIn  { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 640px) {
+      .header-inner    { padding: 0.7rem 1rem; }
+      .toolbar-inner   { gap: 0.5rem; }
+      .season-stats    { display: none; }
+      .week-hill-note  { display: none; }
+      .fixtures-grid   { grid-template-columns: 1fr; }
+      main             { padding: 1rem; }
+      .teams-bar       { padding: 0 1rem 0.8rem; }
+      .venue-key       { margin: 0 1rem 1rem; }
+      #result-bar      { padding: 0 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       WELCOME POPUP
+  ============================================================ -->
+  <div id="popup-overlay" role="dialog" aria-modal="true" aria-label="Welcome message">
+    <div id="popup-box">
+      <div class="popup-ball">⚽</div>
+      <div class="popup-badge">Official 2026 Season</div>
+      <h2>Welcome to <span>Hopely Area</span> Zone League</h2>
+      <p>Explore the full 2026 season fixture schedule. 12 teams, 132 matches across 22 exciting weeks of football.</p>
+      <button id="popup-close-btn" onclick="closePopup()">View Fixtures</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header>
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-crest" aria-hidden="true">⚽</div>
+        <div class="brand-text">
+          <h1>Hopely Area Zone League</h1>
+          <p>Official Fixture Schedule — 2026 Season</p>
+        </div>
+      </div>
+      <div class="season-stats" aria-label="Season statistics">
+        <div class="stat-pill"><strong>12</strong> Teams</div>
+        <div class="stat-pill"><strong>132</strong> Matches</div>
+        <div class="stat-pill"><strong>22</strong> Weeks</div>
+        <div class="stat-pill"><strong>2</strong> Venues</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SEARCH / FILTER TOOLBAR
+  ============================================================ -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <!-- Search input -->
+      <div class="search-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M16.65 16.65A7.5 7.5 0 1116.65 2a7.5 7.5 0 010 14.65z"/>
+        </svg>
+        <input
+          type="search"
+          id="team-search"
+          placeholder="Search team name…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search for a team"
+        />
+      </div>
+
+      <!-- Week filter -->
+      <select id="week-filter" aria-label="Filter by week">
+        <option value="">All Weeks</option>
+      </select>
+
+      <!-- Buttons -->
+      <button class="btn btn-primary" onclick="runSearch()" aria-label="Search fixtures">Search</button>
+      <button class="btn btn-ghost"   onclick="clearSearch()" aria-label="Clear search and filters">Clear</button>
+    </div>
+  </div>
+
+  <!-- Result count bar -->
+  <div id="result-bar" role="status" aria-live="polite"></div>
+
+  <!-- ============================================================
+       TEAMS QUICK-SELECT CHIPS
+  ============================================================ -->
+  <div class="teams-bar" id="teams-bar" aria-label="Quick-select a team">
+    <div class="teams-bar-label">Quick select team:</div>
+    <!-- Chips injected by JS -->
+  </div>
+
+  <!-- Venue key -->
+  <div class="venue-key" role="note">
+    <span><span class="dot dot-hill"></span>Hill View Ground — Middle Age FC (odd weeks) / All Stars FC (even weeks)</span>
+    <span><span class="dot dot-rising"></span>Rising Star Ground — All other matches</span>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT — FIXTURES
+  ============================================================ -->
+  <main id="fixtures-container" aria-label="Fixture list">
+    <!-- Week sections injected by JS -->
+  </main>
+
+  <!-- Empty state -->
+  <div id="empty-state" role="alert">
+    <div class="empty-icon">🔍</div>
+    <h3>No Fixtures Found</h3>
+    <p>Try a different team name or clear your filter.</p>
+  </div>
+
+  <!-- ============================================================
+       FOOTER — DEVELOPER CREDIT
+  ============================================================ -->
+  <footer>
+    <div class="footer-dev">
+      This app was developed by <strong>Kareem Tech</strong> &nbsp;|&nbsp;
+      <a href="https://www.kareemtech.co.za" target="_blank" rel="noopener">www.kareemtech.co.za</a>
+      &nbsp;|&nbsp; <a href="tel:0786807912">0786807912</a>
+    </div>
+    <div class="footer-copy">© 2026 Hopely Area Zone League Administration. All rights reserved.</div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — DATA & LOGIC
+  ============================================================ -->
+  <script>
+    /* ========================================================
+       FIXTURE DATA — extracted from the official 2026 schedule
+    ======================================================== */
+    const fixturesData = [
+      // WEEK 1
+      { week: 1, date: "Sat, 25 Apr 2026", time: "3:00 PM", home: "Middle Age FC",    away: "Black Eagles FC",    venue: "Hill View Ground" },
+      { week: 1, date: "Sat, 25 Apr 2026", time: "3:00 PM", home: "Hot Property FC",  away: "3 Stars FC",         venue: "Rising Star Ground" },
+      { week: 1, date: "Sun, 26 Apr 2026", time: "9:00 AM", home: "All Stars FC",     away: "Hustle FC",          venue: "Hill View Ground" },
+      { week: 1, date: "Sun, 26 Apr 2026", time: "11:00 AM",home: "Newlight FC",      away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 1, date: "Sun, 26 Apr 2026", time: "1:00 PM", home: "Bullet Kings FC",  away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 1, date: "Sun, 26 Apr 2026", time: "3:00 PM", home: "Tariro Pirate FC", away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      // WEEK 2
+      { week: 2, date: "Sat, 2 May 2026",  time: "3:00 PM", home: "All Stars FC",     away: "3 Stars FC",         venue: "Hill View Ground" },
+      { week: 2, date: "Sat, 2 May 2026",  time: "3:00 PM", home: "Newlight FC",      away: "Black Eagles FC",    venue: "Rising Star Ground" },
+      { week: 2, date: "Sun, 3 May 2026",  time: "9:00 AM", home: "Hot Property FC",  away: "Middle Age FC",      venue: "Rising Star Ground" },
+      { week: 2, date: "Sun, 3 May 2026",  time: "11:00 AM",home: "Bullet Kings FC",  away: "Hustle FC",          venue: "Rising Star Ground" },
+      { week: 2, date: "Sun, 3 May 2026",  time: "1:00 PM", home: "Tariro Pirate FC", away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 2, date: "Sun, 3 May 2026",  time: "3:00 PM", home: "Dayfrid FC",       away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      // WEEK 3
+      { week: 3, date: "Sat, 9 May 2026",  time: "3:00 PM", home: "Middle Age FC",    away: "Silver Bullets FC",  venue: "Hill View Ground" },
+      { week: 3, date: "Sat, 9 May 2026",  time: "3:00 PM", home: "Hot Property FC",  away: "Black Eagles FC",    venue: "Rising Star Ground" },
+      { week: 3, date: "Sun, 10 May 2026", time: "9:00 AM", home: "All Stars FC",     away: "Tiger Bullets FC",   venue: "Hill View Ground" },
+      { week: 3, date: "Sun, 10 May 2026", time: "11:00 AM",home: "3 Stars FC",       away: "Hustle FC",          venue: "Rising Star Ground" },
+      { week: 3, date: "Sun, 10 May 2026", time: "1:00 PM", home: "Newlight FC",      away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 3, date: "Sun, 10 May 2026", time: "3:00 PM", home: "Bullet Kings FC",  away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      // WEEK 4
+      { week: 4, date: "Sat, 16 May 2026", time: "3:00 PM", home: "All Stars FC",     away: "Hustle FC",          venue: "Hill View Ground" },
+      { week: 4, date: "Sat, 16 May 2026", time: "3:00 PM", home: "Hot Property FC",  away: "3 Stars FC",         venue: "Rising Star Ground" },
+      { week: 4, date: "Sun, 17 May 2026", time: "9:00 AM", home: "Middle Age FC",    away: "Black Eagles FC",    venue: "Hill View Ground" },
+      { week: 4, date: "Sun, 17 May 2026", time: "11:00 AM",home: "Newlight FC",      away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 4, date: "Sun, 17 May 2026", time: "1:00 PM", home: "Bullet Kings FC",  away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 4, date: "Sun, 17 May 2026", time: "3:00 PM", home: "Tariro Pirate FC", away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      // WEEK 5
+      { week: 5, date: "Sat, 23 May 2026", time: "3:00 PM", home: "Middle Age FC",    away: "Dayfrid FC",         venue: "Hill View Ground" },
+      { week: 5, date: "Sat, 23 May 2026", time: "3:00 PM", home: "Hot Property FC",  away: "Hustle FC",          venue: "Rising Star Ground" },
+      { week: 5, date: "Sun, 24 May 2026", time: "9:00 AM", home: "All Stars FC",     away: "Tariro Pirate FC",   venue: "Hill View Ground" },
+      { week: 5, date: "Sun, 24 May 2026", time: "11:00 AM",home: "Black Eagles FC",  away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 5, date: "Sun, 24 May 2026", time: "1:00 PM", home: "3 Stars FC",       away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 5, date: "Sun, 24 May 2026", time: "3:00 PM", home: "Newlight FC",      away: "Bullet Kings FC",    venue: "Rising Star Ground" },
+      // WEEK 6
+      { week: 6, date: "Sat, 30 May 2026", time: "3:00 PM", home: "All Stars FC",     away: "Tiger Bullets FC",   venue: "Hill View Ground" },
+      { week: 6, date: "Sat, 30 May 2026", time: "3:00 PM", home: "Hot Property FC",  away: "Black Eagles FC",    venue: "Rising Star Ground" },
+      { week: 6, date: "Sun, 31 May 2026", time: "9:00 AM", home: "Middle Age FC",    away: "Silver Bullets FC",  venue: "Hill View Ground" },
+      { week: 6, date: "Sun, 31 May 2026", time: "11:00 AM",home: "3 Stars FC",       away: "Hustle FC",          venue: "Rising Star Ground" },
+      { week: 6, date: "Sun, 31 May 2026", time: "1:00 PM", home: "Newlight FC",      away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 6, date: "Sun, 31 May 2026", time: "3:00 PM", home: "Bullet Kings FC",  away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      // WEEK 7
+      { week: 7, date: "Sat, 6 Jun 2026",  time: "3:00 PM", home: "Middle Age FC",    away: "Bullet Kings FC",    venue: "Hill View Ground" },
+      { week: 7, date: "Sat, 6 Jun 2026",  time: "3:00 PM", home: "Hot Property FC",  away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 7, date: "Sun, 7 Jun 2026",  time: "9:00 AM", home: "All Stars FC",     away: "Newlight FC",        venue: "Hill View Ground" },
+      { week: 7, date: "Sun, 7 Jun 2026",  time: "11:00 AM",home: "Hustle FC",        away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 7, date: "Sun, 7 Jun 2026",  time: "1:00 PM", home: "Black Eagles FC",  away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 7, date: "Sun, 7 Jun 2026",  time: "3:00 PM", home: "3 Stars FC",       away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      // WEEK 8
+      { week: 8, date: "Sat, 13 Jun 2026", time: "3:00 PM", home: "All Stars FC",     away: "Tariro Pirate FC",   venue: "Hill View Ground" },
+      { week: 8, date: "Sat, 13 Jun 2026", time: "3:00 PM", home: "Hot Property FC",  away: "Hustle FC",          venue: "Rising Star Ground" },
+      { week: 8, date: "Sun, 14 Jun 2026", time: "9:00 AM", home: "Middle Age FC",    away: "Dayfrid FC",         venue: "Hill View Ground" },
+      { week: 8, date: "Sun, 14 Jun 2026", time: "11:00 AM",home: "Black Eagles FC",  away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 8, date: "Sun, 14 Jun 2026", time: "1:00 PM", home: "3 Stars FC",       away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 8, date: "Sun, 14 Jun 2026", time: "3:00 PM", home: "Newlight FC",      away: "Bullet Kings FC",    venue: "Rising Star Ground" },
+      // WEEK 9
+      { week: 9, date: "Sat, 20 Jun 2026", time: "3:00 PM", home: "Middle Age FC",    away: "All Stars FC",       venue: "Hill View Ground" },
+      { week: 9, date: "Sat, 20 Jun 2026", time: "3:00 PM", home: "Hot Property FC",  away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 9, date: "Sun, 21 Jun 2026", time: "9:00 AM", home: "Silver Bullets FC",away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 9, date: "Sun, 21 Jun 2026", time: "11:00 AM",home: "Hustle FC",        away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      { week: 9, date: "Sun, 21 Jun 2026", time: "1:00 PM", home: "Black Eagles FC",  away: "Bullet Kings FC",    venue: "Rising Star Ground" },
+      { week: 9, date: "Sun, 21 Jun 2026", time: "3:00 PM", home: "3 Stars FC",       away: "Newlight FC",        venue: "Rising Star Ground" },
+      // WEEK 10
+      { week: 10,date: "Sat, 27 Jun 2026", time: "3:00 PM", home: "All Stars FC",     away: "Newlight FC",        venue: "Hill View Ground" },
+      { week: 10,date: "Sat, 27 Jun 2026", time: "3:00 PM", home: "Hot Property FC",  away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 10,date: "Sun, 28 Jun 2026", time: "9:00 AM", home: "Middle Age FC",    away: "Bullet Kings FC",    venue: "Hill View Ground" },
+      { week: 10,date: "Sun, 28 Jun 2026", time: "11:00 AM",home: "Hustle FC",        away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 10,date: "Sun, 28 Jun 2026", time: "1:00 PM", home: "Black Eagles FC",  away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 10,date: "Sun, 28 Jun 2026", time: "3:00 PM", home: "3 Stars FC",       away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      // WEEK 11
+      { week: 11,date: "Sat, 4 Jul 2026",  time: "3:00 PM", home: "Middle Age FC",    away: "Newlight FC",        venue: "Hill View Ground" },
+      { week: 11,date: "Sat, 4 Jul 2026",  time: "3:00 PM", home: "3 Stars FC",       away: "Bullet Kings FC",    venue: "Rising Star Ground" },
+      { week: 11,date: "Sun, 5 Jul 2026",  time: "9:00 AM", home: "All Stars FC",     away: "Hot Property FC",    venue: "Hill View Ground" },
+      { week: 11,date: "Sun, 5 Jul 2026",  time: "11:00 AM",home: "Black Eagles FC",  away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      { week: 11,date: "Sun, 5 Jul 2026",  time: "1:00 PM", home: "Hustle FC",        away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 11,date: "Sun, 5 Jul 2026",  time: "3:00 PM", home: "Silver Bullets FC",away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      // WEEK 12
+      { week: 12,date: "Sat, 11 Jul 2026", time: "3:00 PM", home: "All Stars FC",     away: "Hot Property FC",    venue: "Hill View Ground" },
+      { week: 12,date: "Sat, 11 Jul 2026", time: "3:00 PM", home: "3 Stars FC",       away: "Bullet Kings FC",    venue: "Rising Star Ground" },
+      { week: 12,date: "Sun, 12 Jul 2026", time: "9:00 AM", home: "Middle Age FC",    away: "Newlight FC",        venue: "Hill View Ground" },
+      { week: 12,date: "Sun, 12 Jul 2026", time: "11:00 AM",home: "Black Eagles FC",  away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      { week: 12,date: "Sun, 12 Jul 2026", time: "1:00 PM", home: "Hustle FC",        away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 12,date: "Sun, 12 Jul 2026", time: "3:00 PM", home: "Silver Bullets FC",away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      // WEEK 13
+      { week: 13,date: "Sat, 18 Jul 2026", time: "3:00 PM", home: "Middle Age FC",    away: "Hot Property FC",    venue: "Hill View Ground" },
+      { week: 13,date: "Sat, 18 Jul 2026", time: "3:00 PM", home: "Black Eagles FC",  away: "Newlight FC",        venue: "Rising Star Ground" },
+      { week: 13,date: "Sun, 19 Jul 2026", time: "9:00 AM", home: "3 Stars FC",       away: "All Stars FC",       venue: "Rising Star Ground" },
+      { week: 13,date: "Sun, 19 Jul 2026", time: "11:00 AM",home: "Hustle FC",        away: "Bullet Kings FC",    venue: "Rising Star Ground" },
+      { week: 13,date: "Sun, 19 Jul 2026", time: "1:00 PM", home: "Silver Bullets FC",away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      { week: 13,date: "Sun, 19 Jul 2026", time: "3:00 PM", home: "Tiger Bullets FC", away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      // WEEK 14
+      { week: 14,date: "Sat, 25 Jul 2026", time: "3:00 PM", home: "All Stars FC",     away: "Middle Age FC",      venue: "Hill View Ground" },
+      { week: 14,date: "Sat, 25 Jul 2026", time: "3:00 PM", home: "Tiger Bullets FC", away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 14,date: "Sun, 26 Jul 2026", time: "9:00 AM", home: "Dayfrid FC",       away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 14,date: "Sun, 26 Jul 2026", time: "11:00 AM",home: "Tariro Pirate FC", away: "Hustle FC",          venue: "Rising Star Ground" },
+      { week: 14,date: "Sun, 26 Jul 2026", time: "1:00 PM", home: "Bullet Kings FC",  away: "Black Eagles FC",    venue: "Rising Star Ground" },
+      { week: 14,date: "Sun, 26 Jul 2026", time: "3:00 PM", home: "Newlight FC",      away: "3 Stars FC",         venue: "Rising Star Ground" },
+      // WEEK 15
+      { week: 15,date: "Sat, 1 Aug 2026",  time: "3:00 PM", home: "Middle Age FC",    away: "3 Stars FC",         venue: "Hill View Ground" },
+      { week: 15,date: "Sat, 1 Aug 2026",  time: "3:00 PM", home: "Dayfrid FC",       away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 15,date: "Sun, 2 Aug 2026",  time: "9:00 AM", home: "All Stars FC",     away: "Black Eagles FC",    venue: "Hill View Ground" },
+      { week: 15,date: "Sun, 2 Aug 2026",  time: "11:00 AM",home: "Tariro Pirate FC", away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 15,date: "Sun, 2 Aug 2026",  time: "1:00 PM", home: "Bullet Kings FC",  away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 15,date: "Sun, 2 Aug 2026",  time: "3:00 PM", home: "Newlight FC",      away: "Hustle FC",          venue: "Rising Star Ground" },
+      // WEEK 16
+      { week: 16,date: "Sat, 8 Aug 2026",  time: "3:00 PM", home: "All Stars FC",     away: "Black Eagles FC",    venue: "Hill View Ground" },
+      { week: 16,date: "Sat, 8 Aug 2026",  time: "3:00 PM", home: "Dayfrid FC",       away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 16,date: "Sun, 9 Aug 2026",  time: "9:00 AM", home: "Middle Age FC",    away: "3 Stars FC",         venue: "Hill View Ground" },
+      { week: 16,date: "Sun, 9 Aug 2026",  time: "11:00 AM",home: "Tariro Pirate FC", away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 16,date: "Sun, 9 Aug 2026",  time: "1:00 PM", home: "Bullet Kings FC",  away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 16,date: "Sun, 9 Aug 2026",  time: "3:00 PM", home: "Newlight FC",      away: "Hustle FC",          venue: "Rising Star Ground" },
+      // WEEK 17
+      { week: 17,date: "Sat, 15 Aug 2026", time: "3:00 PM", home: "Middle Age FC",    away: "Hustle FC",          venue: "Hill View Ground" },
+      { week: 17,date: "Sat, 15 Aug 2026", time: "3:00 PM", home: "Tariro Pirate FC", away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 17,date: "Sun, 16 Aug 2026", time: "9:00 AM", home: "All Stars FC",     away: "Silver Bullets FC",  venue: "Hill View Ground" },
+      { week: 17,date: "Sun, 16 Aug 2026", time: "11:00 AM",home: "Bullet Kings FC",  away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 17,date: "Sun, 16 Aug 2026", time: "1:00 PM", home: "Newlight FC",      away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 17,date: "Sun, 16 Aug 2026", time: "3:00 PM", home: "3 Stars FC",       away: "Black Eagles FC",    venue: "Rising Star Ground" },
+      // WEEK 18
+      { week: 18,date: "Sat, 22 Aug 2026", time: "3:00 PM", home: "All Stars FC",     away: "Silver Bullets FC",  venue: "Hill View Ground" },
+      { week: 18,date: "Sat, 22 Aug 2026", time: "3:00 PM", home: "Tariro Pirate FC", away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 18,date: "Sun, 23 Aug 2026", time: "9:00 AM", home: "Middle Age FC",    away: "Hustle FC",          venue: "Hill View Ground" },
+      { week: 18,date: "Sun, 23 Aug 2026", time: "11:00 AM",home: "Bullet Kings FC",  away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 18,date: "Sun, 23 Aug 2026", time: "1:00 PM", home: "Newlight FC",      away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 18,date: "Sun, 23 Aug 2026", time: "3:00 PM", home: "3 Stars FC",       away: "Black Eagles FC",    venue: "Rising Star Ground" },
+      // WEEK 19
+      { week: 19,date: "Sat, 29 Aug 2026", time: "3:00 PM", home: "Middle Age FC",    away: "Tiger Bullets FC",   venue: "Hill View Ground" },
+      { week: 19,date: "Sat, 29 Aug 2026", time: "3:00 PM", home: "Bullet Kings FC",  away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 19,date: "Sun, 30 Aug 2026", time: "9:00 AM", home: "All Stars FC",     away: "Dayfrid FC",         venue: "Hill View Ground" },
+      { week: 19,date: "Sun, 30 Aug 2026", time: "11:00 AM",home: "Newlight FC",      away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      { week: 19,date: "Sun, 30 Aug 2026", time: "1:00 PM", home: "3 Stars FC",       away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 19,date: "Sun, 30 Aug 2026", time: "3:00 PM", home: "Black Eagles FC",  away: "Hustle FC",          venue: "Rising Star Ground" },
+      // WEEK 20
+      { week: 20,date: "Sat, 5 Sept 2026", time: "3:00 PM", home: "All Stars FC",     away: "Dayfrid FC",         venue: "Hill View Ground" },
+      { week: 20,date: "Sat, 5 Sept 2026", time: "3:00 PM", home: "Bullet Kings FC",  away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 20,date: "Sun, 6 Sept 2026", time: "9:00 AM", home: "Middle Age FC",    away: "Tiger Bullets FC",   venue: "Hill View Ground" },
+      { week: 20,date: "Sun, 6 Sept 2026", time: "11:00 AM",home: "Newlight FC",      away: "Tariro Pirate FC",   venue: "Rising Star Ground" },
+      { week: 20,date: "Sun, 6 Sept 2026", time: "1:00 PM", home: "3 Stars FC",       away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      { week: 20,date: "Sun, 6 Sept 2026", time: "3:00 PM", home: "Black Eagles FC",  away: "Hustle FC",          venue: "Rising Star Ground" },
+      // WEEK 21
+      { week: 21,date: "Sat, 12 Sept 2026",time: "3:00 PM", home: "Middle Age FC",    away: "Tariro Pirate FC",   venue: "Hill View Ground" },
+      { week: 21,date: "Sat, 12 Sept 2026",time: "3:00 PM", home: "Newlight FC",      away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 21,date: "Sun, 13 Sept 2026",time: "9:00 AM", home: "All Stars FC",     away: "Bullet Kings FC",    venue: "Hill View Ground" },
+      { week: 21,date: "Sun, 13 Sept 2026",time: "11:00 AM",home: "3 Stars FC",       away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 21,date: "Sun, 13 Sept 2026",time: "1:00 PM", home: "Black Eagles FC",  away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 21,date: "Sun, 13 Sept 2026",time: "3:00 PM", home: "Hustle FC",        away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+      // WEEK 22
+      { week: 22,date: "Sat, 19 Sept 2026",time: "3:00 PM", home: "All Stars FC",     away: "Bullet Kings FC",    venue: "Hill View Ground" },
+      { week: 22,date: "Sat, 19 Sept 2026",time: "3:00 PM", home: "Newlight FC",      away: "Hot Property FC",    venue: "Rising Star Ground" },
+      { week: 22,date: "Sun, 20 Sept 2026",time: "9:00 AM", home: "Middle Age FC",    away: "Tariro Pirate FC",   venue: "Hill View Ground" },
+      { week: 22,date: "Sun, 20 Sept 2026",time: "11:00 AM",home: "3 Stars FC",       away: "Dayfrid FC",         venue: "Rising Star Ground" },
+      { week: 22,date: "Sun, 20 Sept 2026",time: "1:00 PM", home: "Black Eagles FC",  away: "Tiger Bullets FC",   venue: "Rising Star Ground" },
+      { week: 22,date: "Sun, 20 Sept 2026",time: "3:00 PM", home: "Hustle FC",        away: "Silver Bullets FC",  venue: "Rising Star Ground" },
+    ];
+
+    /* ========================================================
+       WEEK HEADER INFO — week number, primary date, Hill View note
+    ======================================================== */
+    const weekHeaders = {
+      1:  { date: "Sat 25 – Sun 26 Apr 2026", hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      2:  { date: "Sat 2 – Sun 3 May 2026",   hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      3:  { date: "Sat 9 – Sun 10 May 2026",  hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      4:  { date: "Sat 16 – Sun 17 May 2026", hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      5:  { date: "Sat 23 – Sun 24 May 2026", hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      6:  { date: "Sat 30 – Sun 31 May 2026", hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      7:  { date: "Sat 6 – Sun 7 Jun 2026",   hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      8:  { date: "Sat 13 – Sun 14 Jun 2026", hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      9:  { date: "Sat 20 – Sun 21 Jun 2026", hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      10: { date: "Sat 27 – Sun 28 Jun 2026", hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      11: { date: "Sat 4 – Sun 5 Jul 2026",   hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      12: { date: "Sat 11 – Sun 12 Jul 2026", hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      13: { date: "Sat 18 – Sun 19 Jul 2026", hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      14: { date: "Sat 25 – Sun 26 Jul 2026", hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      15: { date: "Sat 1 – Sun 2 Aug 2026",   hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      16: { date: "Sat 8 – Sun 9 Aug 2026",   hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      17: { date: "Sat 15 – Sun 16 Aug 2026", hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      18: { date: "Sat 22 – Sun 23 Aug 2026", hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      19: { date: "Sat 29 – Sun 30 Aug 2026", hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      20: { date: "Sat 5 – Sun 6 Sept 2026",  hill: "All Stars FC HOME / Middle Age FC AWAY" },
+      21: { date: "Sat 12 – Sun 13 Sept 2026",hill: "Middle Age FC HOME / All Stars FC AWAY" },
+      22: { date: "Sat 19 – Sun 20 Sept 2026",hill: "All Stars FC HOME / Middle Age FC AWAY" },
+    };
+
+    /* ========================================================
+       UNIQUE TEAMS — sorted alphabetically
+    ======================================================== */
+    const allTeams = [...new Set(fixturesData.flatMap(f => [f.home, f.away]))].sort();
+
+    /* ========================================================
+       INITIALISE — populate week dropdown, team chips, and render
+    ======================================================== */
+    (function init() {
+      // Populate week filter dropdown
+      const weekSelect = document.getElementById('week-filter');
+      for (let w = 1; w <= 22; w++) {
+        const opt = document.createElement('option');
+        opt.value = w;
+        opt.textContent = `Week ${w}`;
+        weekSelect.appendChild(opt);
+      }
+
+      // Populate team chips
+      const teamsBar = document.getElementById('teams-bar');
+      allTeams.forEach(team => {
+        const chip = document.createElement('button');
+        chip.className = 'team-chip';
+        chip.textContent = team;
+        chip.setAttribute('aria-label', `Filter by ${team}`);
+        chip.addEventListener('click', () => {
+          // Toggle selection
+          const isActive = chip.classList.contains('active');
+          document.querySelectorAll('.team-chip').forEach(c => c.classList.remove('active'));
+          if (!isActive) {
+            chip.classList.add('active');
+            document.getElementById('team-search').value = team;
+          } else {
+            document.getElementById('team-search').value = '';
+          }
+          renderFixtures();
+        });
+        teamsBar.appendChild(chip);
+      });
+
+      // Enter key in search box triggers search
+      document.getElementById('team-search').addEventListener('keydown', e => {
+        if (e.key === 'Enter') runSearch();
+      });
+
+      // Live search as user types
+      document.getElementById('team-search').addEventListener('input', () => {
+        // Sync chip highlights
+        const q = document.getElementById('team-search').value.trim().toLowerCase();
+        document.querySelectorAll('.team-chip').forEach(c => {
+          c.classList.toggle('active', q.length > 0 && c.textContent.toLowerCase().includes(q));
+        });
+        renderFixtures();
+      });
+
+      // Week filter change
+      document.getElementById('week-filter').addEventListener('change', renderFixtures);
+
+      // Initial render — all fixtures
+      renderFixtures();
+    })();
+
+    /* ========================================================
+       RENDER FIXTURES based on current search + week filter
+    ======================================================== */
+    function renderFixtures() {
+      const query   = document.getElementById('team-search').value.trim().toLowerCase();
+      const weekVal = parseInt(document.getElementById('week-filter').value, 10);
+      const container  = document.getElementById('fixtures-container');
+      const emptyState = document.getElementById('empty-state');
+      const resultBar  = document.getElementById('result-bar');
+
+      // Filter data
+      let filtered = fixturesData.filter(f => {
+        const teamMatch = !query || f.home.toLowerCase().includes(query) || f.away.toLowerCase().includes(query);
+        const weekMatch = !weekVal || f.week === weekVal;
+        return teamMatch && weekMatch;
+      });
+
+      // Update result bar
+      if (query || weekVal) {
+        const label = query ? `<span>${filtered.length}</span> match${filtered.length !== 1 ? 'es' : ''} found` +
+          (query ? ` for "<span>${escapeHtml(document.getElementById('team-search').value.trim())}</span>"` : '') +
+          (weekVal ? ` in <span>Week ${weekVal}</span>` : '') : '';
+        resultBar.innerHTML = query || weekVal ? label : '';
+      } else {
+        resultBar.innerHTML = `Showing all <span>${fixturesData.length}</span> fixtures across <span>22</span> weeks`;
+      }
+
+      // Handle empty state
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+
+      // Group by week
+      const byWeek = {};
+      filtered.forEach(f => {
+        if (!byWeek[f.week]) byWeek[f.week] = [];
+        byWeek[f.week].push(f);
+      });
+
+      // Build HTML
+      let html = '';
+      Object.keys(byWeek).sort((a,b) => +a - +b).forEach(w => {
+        const info = weekHeaders[w];
+        html += `
+          <section class="week-section" aria-label="Week ${w}">
+            <div class="week-header">
+              <div class="week-badge">Week ${w}</div>
+              <div class="week-date">${info.date}</div>
+              <div class="week-hill-note">Hill View: ${info.hill}</div>
+            </div>
+            <div class="fixtures-grid">
+              ${byWeek[w].map(f => buildCard(f, query)).join('')}
+            </div>
+          </section>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    /* ========================================================
+       BUILD A SINGLE FIXTURE CARD
+    ======================================================== */
+    function buildCard(f, query) {
+      // Determine if this card matches the searched team
+      const homeMatch = query && f.home.toLowerCase().includes(query);
+      const awayMatch = query && f.away.toLowerCase().includes(query);
+      const isHighlighted = homeMatch || awayMatch;
+
+      return `
+        <article class="fixture-card ${isHighlighted ? 'highlight' : ''}" aria-label="${f.home} vs ${f.away}">
+          <div class="card-meta">
+            <span class="card-time">⏱ ${f.time}</span>
+            <span class="card-venue">${f.venue === 'Hill View Ground' ? '🏟 Hill View' : '⚽ Rising Star'}</span>
+          </div>
+          <div class="matchup">
+            <div class="team-side home">
+              <span class="team-label">Home</span>
+              <span class="team-name ${homeMatch ? 'matched' : ''}">${escapeHtml(f.home)}</span>
+            </div>
+            <div class="vs-badge">VS</div>
+            <div class="team-side away">
+              <span class="team-label">Away</span>
+              <span class="team-name ${awayMatch ? 'matched' : ''}">${escapeHtml(f.away)}</span>
+            </div>
+          </div>
+          <div class="card-date-row">📅 ${f.date}</div>
+        </article>`;
+    }
+
+    /* ========================================================
+       SEARCH BUTTON HANDLER
+    ======================================================== */
+    function runSearch() {
+      renderFixtures();
+      document.getElementById('team-search').focus();
+    }
+
+    /* ========================================================
+       CLEAR SEARCH & FILTERS
+    ======================================================== */
+    function clearSearch() {
+      document.getElementById('team-search').value = '';
+      document.getElementById('week-filter').value = '';
+      document.querySelectorAll('.team-chip').forEach(c => c.classList.remove('active'));
+      renderFixtures();
+    }
+
+    /* ========================================================
+       CLOSE POPUP
+    ======================================================== */
+    function closePopup() {
+      const overlay = document.getElementById('popup-overlay');
+      overlay.style.animation = 'fadeIn 0.3s ease reverse';
+      setTimeout(() => overlay.style.display = 'none', 280);
+    }
+
+    /* ========================================================
+       UTILITY — escape HTML to prevent XSS
+    ======================================================== */
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+</body>
+</html>
